@@ -1,0 +1,43 @@
+name: flutter_smart_responsive_check
+description: >
+  Debug overlay + static scanner that flags fixed sizes and layout overflows
+  missing MediaQuery / LayoutBuilder — file, line, and on-screen highlight.
+version: 0.1.0
+homepage: https://github.com/TalhaRiazH/flutter_smart_responsive_check
+repository: https://github.com/TalhaRiazH/flutter_smart_responsive_check
+issue_tracker: https://github.com/TalhaRiazH/flutter_smart_responsive_check/issues
+documentation: https://github.com/TalhaRiazH/flutter_smart_responsive_check#readme
+
+topics:
+  - flutter
+  - responsive
+  - media-query
+  - layout
+  - debug
+
+platforms:
+  android:
+  ios:
+  web:
+  macos:
+  windows:
+  linux:
+
+environment:
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+executables:
+  responsive_check: responsive_check

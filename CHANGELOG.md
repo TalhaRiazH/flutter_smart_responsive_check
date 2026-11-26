@@ -1,0 +1,6 @@
+## 0.1.0
+
+* Initial release: `SmartResponsiveHost` debug overlay (FAB + issue panel + highlight).
+* Render-tree scanner for flex overflow, oversized boxes, and text overflow hints.
+* `ResponsiveStaticAnalyzer` + `bin/responsive_check.dart` CLI for fixed-size source smells.
+* Example app with intentional good/bad screens; unit and widget tests.
