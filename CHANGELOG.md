@@ -1,3 +1,7 @@
+## 0.1.1
+
+* README polish.
+
 ## 0.1.0
 
 * Initial release: `SmartResponsiveHost` debug overlay (FAB + issue panel + highlight).

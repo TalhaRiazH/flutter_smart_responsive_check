@@ -92,6 +92,10 @@ SmartResponsiveConfig(
 
 See `example/` — bad fixed-width / overflow screens and good MediaQuery / LayoutBuilder screens.
 
+## Author
+
+[Talha Riaz](https://www.linkedin.com/in/talha-riaz-7a21a8219/)
+
 ## License
 
 MIT
