@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_smart_responsive_check/flutter_smart_responsive_check.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('host is passthrough when disabled', (tester) async {

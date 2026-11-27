@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_smart_responsive_check/flutter_smart_responsive_check.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const ResponsiveCheckExampleApp());

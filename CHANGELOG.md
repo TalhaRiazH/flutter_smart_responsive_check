@@ -1,3 +1,8 @@
+## 0.1.2
+
+* Migrate UI imports to `material_ui` and keep filesystem scanning behind conditional imports for broader platform support.
+* Use `scanDirectoryPath` for the static CLI / analyzer filesystem API.
+
 ## 0.1.1
 
 * README polish.

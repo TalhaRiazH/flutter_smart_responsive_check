@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Paints a colored border over a rect (typically a render object's bounds).
 class SmartResponsiveHighlight extends StatelessWidget {

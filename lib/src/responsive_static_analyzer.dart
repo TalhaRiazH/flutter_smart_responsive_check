@@ -1,4 +1,5 @@
-import 'dart:io';
+import 'file_scan_stub.dart'
+    if (dart.library.io) 'file_scan_io.dart' as fs;
 
 import 'smart_responsive_issue.dart';
 
@@ -29,32 +30,24 @@ class ResponsiveStaticAnalyzer {
     r'maxHeight|textScaler|textScaleFactor',
   );
 
-  /// Scan all `*.dart` files under [directory] recursively.
-  List<SmartResponsiveIssue> scanDirectory(Directory directory) {
-    if (!directory.existsSync()) return const [];
-
+  /// Scan all `*.dart` files under [directoryPath] recursively.
+  ///
+  /// Requires `dart:io` (CLI / mobile / desktop). On web/WASM use [scanSource].
+  List<SmartResponsiveIssue> scanDirectoryPath(String directoryPath) {
     final issues = <SmartResponsiveIssue>[];
-    for (final entity in directory.listSync(recursive: true)) {
-      if (entity is! File) continue;
-      if (!entity.path.endsWith('.dart')) continue;
-      // Skip generated / tooling noise.
-      if (entity.path.contains('.dart_tool/') ||
-          entity.path.endsWith('.g.dart') ||
-          entity.path.endsWith('.freezed.dart')) {
-        continue;
-      }
-      issues.addAll(scanFile(entity));
+    for (final path in fs.listDartFiles(directoryPath)) {
+      issues.addAll(scanFilePath(path));
     }
     return issues;
   }
 
-  /// Scan a single Dart [file].
-  List<SmartResponsiveIssue> scanFile(File file) {
-    final content = file.readAsStringSync();
-    return scanSource(content, sourceFile: _displayPath(file.path));
+  /// Scan a single Dart file at [filePath].
+  List<SmartResponsiveIssue> scanFilePath(String filePath) {
+    final content = fs.readFileAsString(filePath);
+    return scanSource(content, sourceFile: _displayPath(filePath));
   }
 
-  /// Scan [source] text (useful in unit tests).
+  /// Scan [source] text (useful in unit tests and web/WASM).
   List<SmartResponsiveIssue> scanSource(
     String source, {
     String? sourceFile,
@@ -118,7 +111,8 @@ class ResponsiveStaticAnalyzer {
           issues.add(
             SmartResponsiveIssue(
               kind: pattern.kind,
-              message: '${pattern.label} $value without MediaQuery/LayoutBuilder nearby',
+              message:
+                  '${pattern.label} $value without MediaQuery/LayoutBuilder nearby',
               sourceFile: sourceFile,
               sourceLine: i + 1,
               hint:

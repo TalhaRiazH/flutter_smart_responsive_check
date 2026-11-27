@@ -16,7 +16,7 @@ flutter pub add flutter_smart_responsive_check
 
 ```dart
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_smart_responsive_check/flutter_smart_responsive_check.dart';
 
 class MyApp extends StatelessWidget {
@@ -62,7 +62,7 @@ Programmatic API (pure Dart — safe for CI / `dart run`):
 import 'package:flutter_smart_responsive_check/static.dart';
 
 final issues = const ResponsiveStaticAnalyzer()
-    .scanDirectory(Directory('lib'));
+    .scanDirectoryPath('lib');
 ```
 
 ### Configure the overlay
@@ -94,7 +94,8 @@ See `example/` — bad fixed-width / overflow screens and good MediaQuery / Layo
 
 ## Author
 
-[Talha Riaz](https://www.linkedin.com/in/talha-riaz-7a21a8219/)
+Talha Riaz  
+[https://www.linkedin.com/in/talha-riaz-7a21a8219/](https://www.linkedin.com/in/talha-riaz-7a21a8219/)
 
 ## License
 

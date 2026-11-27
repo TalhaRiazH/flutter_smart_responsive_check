@@ -15,7 +15,7 @@ void main(List<String> args) {
   }
 
   const analyzer = ResponsiveStaticAnalyzer();
-  final issues = analyzer.scanDirectory(dir);
+  final issues = analyzer.scanDirectoryPath(dir.path);
 
   if (issues.isEmpty) {
     stdout.writeln('No fixed-size responsive smells found under $path.');
